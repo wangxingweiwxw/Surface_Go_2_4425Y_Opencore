@@ -2,13 +2,16 @@
 
 # Surface Go 2 — Pentium Gold 4425Y — OpenCore
 
-面向 **Microsoft Surface Go 2 / Pentium Gold 4425Y / 8GB 内存 / 128GB SSD** 的 macOS Monterey EFI。该配置已在本机用于 macOS Monterey 12.7.6 与 Windows 10 双系统，包含显卡加速、触摸屏、电池显示和模式 25 休眠支持。
+适用于 Microsoft Surface Go 2，Pentium Gold 4425Y、8 GB 内存、128 GB 内置 SSD。两套 EFI 分别在以下系统上测试。Core m3 和 eMMC 机型仍待验证。
 
-An EFI configuration for the **Microsoft Surface Go 2 with Pentium Gold 4425Y, 8GB RAM and a 128GB SSD**. This configuration has been used on the tested device with macOS Monterey 12.7.6 and Windows 10, including graphics acceleration, touchscreen input, battery reporting and mode 25 hibernation.
+Tested on the Microsoft Surface Go 2 with a Pentium Gold 4425Y, 8 GB RAM and a 128 GB internal SSD. Core m3 and eMMC variants remain untested.
 
-本仓库保存 Monterey 稳定配置，**不适用于直接引导 Ventura 或更高版本**。Core m3、4GB/eMMC 等机型未经本配置验证。
+| 系统 / System | 配置与状态 / Configuration and status |
+| --- | --- |
+| Monterey 12.7.6 + Windows 10 | [根目录 EFI（v19.1）](EFI/) · 内置双系统，已长期使用。 / Internal dual boot, used long-term. |
+| Ventura 13.7.8 (22H730) | [Ventura 预览与安装说明 / Ventura preview guide](Ventura/README.md) · 外置 SSD 实验配置。Metal 实测依赖另行修改的 KBL 用户态驱动，部分应用仍可能花屏。 / Experimental external SSD setup. Metal tests used a separately patched KBL userspace driver. Some apps still show rendering artifacts. |
 
-This repository preserves the stable Monterey configuration. **It is not a drop-in EFI for Ventura or later.** Core m3 and 4GB/eMMC variants have not been validated with this configuration.
+下文记录 Monterey 的配置、功能和安装步骤。 / The sections below document the Monterey configuration, features and installation.
 
 ## v19.1 更新 / v19.1 update
 
@@ -126,6 +129,6 @@ pmset -g custom
 
 ## 使用范围 / Scope
 
-这是特定硬件上验证的配置分享，并非所有 Surface Go 2 的通用安装方案。发布副本仅清除了机器身份字段，配置通过 OpenCore 校验；更换 SMBIOS 身份后仍需在自己的机器上测试。不要把本仓库当作 macOS 13 或更高版本的兼容承诺。
+Monterey 的验证范围为上表中的 4425Y SSD 机型。更换 SMBIOS 身份后，请在自己的设备上测试。Ventura 的验证范围见其独立说明。
 
-This is a configuration tested on specific hardware, not a universal installer for every Surface Go 2. The public copy only clears machine-identity fields and passes OpenCore validation; test it on your own machine after personalizing SMBIOS. This repository does not promise compatibility with macOS 13 or later.
+Monterey was tested on the 4425Y SSD model listed above. Test on your own device after setting your SMBIOS identity. The Ventura guide records the results specific to that build.
