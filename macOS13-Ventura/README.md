@@ -1,8 +1,10 @@
 # Surface Go 2 4425Y · macOS Ventura 13.7.8 (22H730)
 
-这套 OpenCore 1.0.5 EFI 用于在外置 GPT/APFS SSD 上测试 Ventura。实测硬件为 Pentium Gold 4425Y、8 GB 内存和 UHD Graphics 615。内置 macOS 12.7.6 与 Windows 10 双系统使用仓库根目录的 EFI。
+仓库总览 / Repository index: [README](../README.md) · [macOS 12 Monterey](../macOS12-Monterey/README.md) · **macOS 13 Ventura** · [macOS 15 Sequoia](../macOS15-Sequoia/README.md)
 
-This OpenCore 1.0.5 EFI was prepared for Ventura on an external GPT/APFS SSD. The test device has a Pentium Gold 4425Y, 8 GB of RAM and UHD Graphics 615. The internal Monterey and Windows 10 installation uses the root EFI.
+这套 OpenCore 1.0.5 EFI 用于在外置 GPT/APFS SSD 上测试 Ventura。实测硬件为 Pentium Gold 4425Y、8 GB 内存和 UHD Graphics 615。内置 macOS 12.7.6 与 Windows 10 双系统使用 [macOS12-Monterey](../macOS12-Monterey/README.md) 目录的 EFI。
+
+This OpenCore 1.0.5 EFI was prepared for Ventura on an external GPT/APFS SSD. The test device has a Pentium Gold 4425Y, 8 GB of RAM and UHD Graphics 615. The internal Monterey and Windows 10 installation uses the EFI in [macOS12-Monterey](../macOS12-Monterey/README.md).
 
 ## 实机结果 / Results on the test device
 
@@ -24,15 +26,18 @@ The tested setup combined WhateverGreen, partial instruction compatibility from 
 1. 备份外置 SSD 的 EFI，准备可启动的 Monterey 或恢复介质。通过容量和物理连接确认外置盘，再选择其 FAT32 EFI 系统分区。
 
    Back up the external EFI and keep a working Monterey or recovery boot option. Identify the external drive by capacity and connection before selecting its FAT32 EFI System Partition.
+
 2. 配置使用 `MacBookAir8,1`。编辑本目录的 `EFI/OC/config.plist`，在 `PlatformInfo → Generic` 填入自己的 `SystemSerialNumber`、`MLB`、`SystemUUID`，并按指南设置六字节 `ROM`。发布版使用空值和全零占位。
 
-   Please add your own serial number and UUID by using Gen SMBIOS in this guide. Generate identifiers for `MacBookAir8,1`, enter the serial number, MLB and UUID under `PlatformInfo → Generic`, and set your own six-byte ROM. [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) · [Dortania SMBIOS guide](https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/kaby-lake.html#platforminfo)
+   Please add your own serial number and UUID by using GenSMBIOS in this guide. Generate identifiers for `MacBookAir8,1`, enter the serial number, MLB and UUID under `PlatformInfo → Generic`, and set your own six-byte ROM. [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) · [Dortania SMBIOS guide](https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/kaby-lake.html#platforminfo)
+
 3. 配置保留了实机测试所用的 `amfi=0x80` 和 `SecureBootModel=Disabled`，会降低启动和代码验证保护。部署前检查这些设置，并用 OpenCore 1.0.5 的 `ocvalidate` 校验填好的配置。
 
    The test profile includes `amfi=0x80` and `SecureBootModel=Disabled`, which weaken code and boot verification. Review these settings and validate the personalized configuration with OpenCore 1.0.5's `ocvalidate`.
+
 4. 先从可移除介质测试。将本目录的 `EFI/BOOT` 和 `EFI/OC` 放在测试介质的 EFI 系统分区，确认路径为 `EFI/OC/config.plist`。在 OpenCore 中选择外置 Ventura。
 
-   Test from removable media first. Place this directory’s `EFI/BOOT` and `EFI/OC` on the test medium’s EFI System Partition, verify the path `EFI/OC/config.plist`, and select the external Ventura installation in OpenCore.
+   Test from removable media first. Place this directory's `EFI/BOOT` and `EFI/OC` on the test medium's EFI System Partition, verify the path `EFI/OC/config.plist`, and select the external Ventura installation in OpenCore.
 
 ## 校验与恢复 / Verification and recovery
 

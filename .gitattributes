@@ -1,6 +1,8 @@
-EFI/** -text
+**/EFI/** -text
 *.md text eol=lf
-Sources/** text eol=lf
-EFI-SHA256SUMS.txt text eol=lf
-Ventura/EFI/** -text
-Ventura/EFI-SHA256SUMS.txt text eol=lf
+**/Sources/** text eol=lf
+**/EFI-SHA256SUMS.txt text eol=lf
+**/PATCHES-SHA256SUMS.txt text eol=lf
+**/SHA256SUMS.txt text eol=lf
+*.command text eol=lf
+*.py text eol=lf

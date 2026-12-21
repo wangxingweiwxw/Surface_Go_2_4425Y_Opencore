@@ -4,4 +4,4 @@ __MACOSX/
 *.log
 opencore-*.txt
 nvram.plist
-EFI/Microsoft/
+**/EFI/Microsoft/
